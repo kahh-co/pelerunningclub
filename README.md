@@ -24,7 +24,7 @@ Akun moderator yang sudah dibuat untuk login di `/moderator/login`:
 | | |
 |---|---|
 | **Email** | `moderator@pelerun.club` |
-| **Password** | `zFby5RAe1YgZjV5XfKot` |
+| **Password** | Tidak disimpan di repo — lihat `.env.local` / pengelola password |
 
 - Pasangan `MODERATOR_EMAIL`, `MODERATOR_PASSWORD_HASH`, dan `AUTH_SECRET` untuk
   akun ini sudah ditulis di `.env.local` (tidak ikut ter-commit karena masuk
@@ -32,10 +32,10 @@ Akun moderator yang sudah dibuat untuk login di `/moderator/login`:
   Environment Variables.
 - Ganti password kapan saja:
   `npm run auth:setup -- moderator@pelerun.club "password-baru"` (minimal 12
-  karakter), lalu perbarui `MODERATOR_PASSWORD_HASH` dan password di tabel ini.
-- **Penting:** README ini menyimpan password dalam teks biasa. Jangan unggah
-  repo ke tempat publik dan jangan bagikan README ini; kalau repo sempat
-  dibagikan, ganti password terlebih dahulu.
+  karakter), lalu perbarui `MODERATOR_PASSWORD_HASH` dan `AUTH_SECRET` di
+  `.env.local` serta Environment Variables Vercel, kemudian redeploy.
+- **Penting:** jangan pernah menulis password dalam teks biasa di repo, README,
+  atau file yang ter-commit.
 
 Jika environment Supabase belum diisi, situs publik tetap bisa dibuka dengan
 konten kosong/fallback (galeri & dokumentasi menampilkan empty state, jadwal
