@@ -1,7 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-export type MediaRow = {
+type MediaRow = {
   id: string;
   kind: "image" | "video";
   storage_path: string;

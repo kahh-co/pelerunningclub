@@ -3,7 +3,7 @@ import LogoSlot from "./LogoSlot";
 import MobileMenu, { type NavLink } from "./MobileMenu";
 import NavLinks from "./NavLinks";
 
-export const navLinks: NavLink[] = [
+const navLinks: NavLink[] = [
   { href: "/#home", label: "Homepage" },
   { href: "/#jadwal", label: "Jadwal Lari" },
   { href: "/#galeri", label: "Galeri" },

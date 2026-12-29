@@ -17,7 +17,7 @@ const IMAGE_PATH_PATTERN = new RegExp(
 );
 const VIDEO_PATH_PATTERN = new RegExp(`^videos/\\d{4}/${UUID_PART}\\.(mp4|webm)$`);
 
-export type VerifiedMedia = {
+type VerifiedMedia = {
   mediaId: string;
   storagePath: string;
   mimeType: string;
@@ -26,7 +26,7 @@ export type VerifiedMedia = {
   height: number | null;
 };
 
-export function isAllowedUploadPath(
+function isAllowedUploadPath(
   path: string,
   kind: UploadKind,
   folders: UploadFolder[],

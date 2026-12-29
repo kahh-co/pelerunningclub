@@ -1,5 +1,6 @@
 "use server";
 
+import { createHash, timingSafeEqual } from "node:crypto";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import {
@@ -13,7 +14,26 @@ import { loginSchema, validationMessages } from "@/lib/validation";
 
 const MAX_ATTEMPTS = 8;
 const WINDOW_MS = 10 * 60 * 1000;
+const MAX_TRACKED_CLIENTS = 2000;
 const attempts = new Map<string, { count: number; resetAt: number }>();
+
+function pruneAttempts(now: number): void {
+  for (const [key, entry] of attempts) {
+    if (entry.resetAt <= now) attempts.delete(key);
+  }
+  let excess = attempts.size - MAX_TRACKED_CLIENTS;
+  if (excess <= 0) return;
+  for (const key of attempts.keys()) {
+    attempts.delete(key);
+    if (--excess <= 0) break;
+  }
+}
+
+function safeEqualText(a: string, b: string): boolean {
+  const left = createHash("sha256").update(a).digest();
+  const right = createHash("sha256").update(b).digest();
+  return timingSafeEqual(left, right);
+}
 
 async function getClientKey(): Promise<string> {
   const headerStore = await headers();
@@ -57,13 +77,11 @@ export async function loginAction(
 
   const clientKey = await getClientKey();
   const now = Date.now();
+  pruneAttempts(now);
   const current = attempts.get(clientKey);
   if (current && current.resetAt > now && current.count >= MAX_ATTEMPTS) {
     const minutes = Math.max(1, Math.ceil((current.resetAt - now) / 60000));
     return formError(`Terlalu banyak percobaan masuk. Coba lagi dalam ${minutes} menit.`);
-  }
-  if (current && current.resetAt <= now) {
-    attempts.delete(clientKey);
   }
 
   const expectedEmail = (process.env.MODERATOR_EMAIL ?? "").trim().toLowerCase();
@@ -71,7 +89,7 @@ export async function loginAction(
   const passwordOk = storedHash
     ? await verifyPassword(parsed.data.password, storedHash)
     : false;
-  const emailOk = parsed.data.email.toLowerCase() === expectedEmail;
+  const emailOk = safeEqualText(parsed.data.email.trim().toLowerCase(), expectedEmail);
 
   if (!passwordOk || !emailOk) {
     const entry = attempts.get(clientKey);

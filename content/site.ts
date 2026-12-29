@@ -4,10 +4,10 @@
  * Catatan sebelum rilis:
  * - Ganti `whatsappUrl`, `stravaUrl`, `instagramUrl`, dan `contactEmail`
  *   dengan tautan resmi pengurus (di PRD masih berstatus [ISI]).
- * - `logoSrc` memakai emblem Pelerun (`public/images/logo.svg`, disalin dari
- *   `foto/pelerun-emblem.svg`). Kosongkan untuk kembali menampilkan kotak "LOGO".
+ * - `logoSrc` memakai emblem Pelerun (`public/images/logo.svg`). Kosongkan
+ *   untuk kembali menampilkan kotak "LOGO".
  */
-export type Site = {
+type Site = {
   name: string;
   whatsappUrl: string;
   stravaUrl: string;

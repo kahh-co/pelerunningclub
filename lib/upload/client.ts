@@ -97,7 +97,7 @@ function canvasToWebp(canvas: HTMLCanvasElement): Promise<Blob> {
   });
 }
 
-export type PreparedImage = {
+type PreparedImage = {
   blob: Blob;
   width: number;
   height: number;
@@ -107,7 +107,7 @@ export type PreparedImage = {
  * Foto diperkecil (maks. 2560 px), diputar sesuai EXIF, dikonversi ke WebP,
  * dan otomatis kehilangan metadata lokasi/EXIF karena digambar ulang ke canvas.
  */
-export async function prepareImage(file: File): Promise<PreparedImage> {
+async function prepareImage(file: File): Promise<PreparedImage> {
   const mime = file.type.toLowerCase();
   const mimeOk = IMAGE_TYPES.includes(mime);
   const extensionOk = IMAGE_EXTENSIONS.test(file.name);

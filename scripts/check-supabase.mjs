@@ -49,8 +49,7 @@ function ok(message) {
 
 function mask(value) {
   if (!value) return "(kosong)";
-  if (value.length <= 12) return `${value.slice(0, 3)}… (panjang ${value.length})`;
-  return `${value.slice(0, 8)}…${value.slice(-4)} (panjang ${value.length})`;
+  return `(tersembunyi, panjang ${value.length})`;
 }
 
 console.log("\nPemeriksaan koneksi Supabase Pelerun Club\n");

@@ -62,7 +62,7 @@ export default function HeroBackground() {
         className="pointer-events-none absolute inset-0 -z-20 transition-transform duration-700 ease-out will-change-transform"
       >
         <Image
-          src="/images/landing.jpeg"
+          src="/images/landing.webp"
           alt=""
           fill
           preload

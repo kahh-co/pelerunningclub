@@ -18,10 +18,6 @@ export const getModeratorSession = cache(
   },
 );
 
-export async function isModerator(): Promise<boolean> {
-  return Boolean(await getModeratorSession());
-}
-
 /** Dipakai di layout/halaman moderator: arahkan ke halaman login jika belum masuk. */
 export async function requireModerator(): Promise<ModeratorSession> {
   const session = await getModeratorSession();

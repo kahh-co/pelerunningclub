@@ -16,7 +16,7 @@ const MAX_BATCH = 20;
 const IMAGE_MIME_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const IMAGE_EXTENSION = /\.(jpe?g|png|webp)$/i;
 
-export type ImageUploadResult =
+type ImageUploadResult =
   | { ok: true }
   | { ok: false; error: string };
 

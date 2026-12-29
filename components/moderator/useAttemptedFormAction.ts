@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { initialFormState, type FormState, type FormValues } from "@/lib/forms";
 
-export type AttemptedFormState = FormState & { attempt: number };
+type AttemptedFormState = FormState & { attempt: number };
 
 type FormAction = (state: FormState, formData: FormData) => Promise<FormState>;
 

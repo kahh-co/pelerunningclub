@@ -246,7 +246,7 @@ proxy.ts                           Proteksi rute /moderator & redirect user logi
 supabase/setup.sql                 Skema tabel, RLS, bucket media, seed jadwal
 scripts/setup-auth.mjs             Generator kredensial moderator
 scripts/check-supabase.mjs         Pemeriksa koneksi, tabel, bucket & RLS Supabase
-public/                            logo.svg, landing.jpeg, og.png
+public/                            logo.svg, landing.webp, og.png
 ```
 
 ## Konten statis & placeholder
@@ -259,7 +259,7 @@ public/                            logo.svg, landing.jpeg, og.png
   diatur atau tabel `run_sessions` kosong. Setelah tersambung, kelola lewat
   panel moderator.
 - **Gambar bawaan** — `public/og.png` (Open Graph 1200×630),
-  `public/images/landing.jpeg` (hero), `app/icon.svg` (favicon).
+  `public/images/landing.webp` (hero), `app/icon.svg` (favicon).
 
 ## Daftar `[ISI]` sebelum rilis
 
