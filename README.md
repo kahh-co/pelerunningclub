@@ -263,7 +263,7 @@ public/                            logo.svg, landing.jpeg, og.png
 
 ## Daftar `[ISI]` sebelum rilis
 
-- [ ] Nomor/tautan grup **WhatsApp** (`content/site.ts`)
+- [x] Tautan grup **WhatsApp** (`content/site.ts`)
 - [ ] Tautan klub **Strava** (`content/site.ts`)
 - [ ] Akun **Instagram** (`content/site.ts`) — hapus properti bila belum ada
 - [ ] Email kontak hapus foto (`content/site.ts`)

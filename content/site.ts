@@ -28,9 +28,8 @@ export const site: Site = {
   tagline: "Lari dulu, gaya belakangan.",
   description:
     "Komunitas lari santai untuk semua pace. Nggak perlu cepat, nggak perlu jago—datang, lari bareng, lalu ngopi. Just run bro!",
-  // [ISI] Tautan grup WhatsApp resmi. Nomor di bawah masih contoh.
-  whatsappUrl:
-    "https://wa.me/6280000000000?text=Halo%20Pelerun%20Club%2C%20aku%20mau%20ikut%20lari%20bareng!",
+  // Tautan undangan grup WhatsApp resmi Pelerun Club.
+  whatsappUrl: "https://chat.whatsapp.com/CciAToxMoDZKfsAuxkwLyY",
   // [ISI] Tautan klub Strava resmi.
   stravaUrl: "https://www.strava.com/clubs/pelerun-club",
   // [ISI] Akun Instagram resmi (opsional, hapus properti ini jika belum ada).
