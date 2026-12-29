@@ -10,6 +10,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import type { Photo } from "@/lib/types";
+import { useRevealChildren } from "./RevealGroup";
 
 const aspectClasses = [
   "aspect-[4/5]",
@@ -41,6 +42,9 @@ export default function Lightbox({ photos, title = "Galeri Pelerun" }: LightboxP
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const touchStartX = useRef<number | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  useRevealChildren(listRef, { stagger: 55, threshold: 0.05 });
 
   const total = photos.length;
   const isOpen = openIndex !== null;
@@ -153,7 +157,7 @@ export default function Lightbox({ photos, title = "Galeri Pelerun" }: LightboxP
 
   return (
     <>
-      <ul className="columns-2 gap-3 sm:gap-5 lg:columns-3">
+      <ul ref={listRef} className="columns-2 gap-3 sm:gap-5 lg:columns-3">
         {photos.map((photo, index) => (
           <li key={photo.id} className="mb-3 break-inside-avoid sm:mb-5">
             <button
@@ -164,7 +168,7 @@ export default function Lightbox({ photos, title = "Galeri Pelerun" }: LightboxP
               onClick={() => setOpenIndex(index)}
               aria-label={`Perbesar foto: ${photo.alt}`}
               aria-haspopup="dialog"
-              className="group relative block w-full overflow-hidden rounded-[22px] border-2 border-ink/10 bg-ink text-left transition-shadow duration-200 hover:shadow-[6px_6px_0_0_var(--color-ink)] focus-visible:shadow-[6px_6px_0_0_var(--color-ink)]"
+              className="group relative block w-full overflow-hidden rounded-[22px] border-2 border-ink/10 bg-ink text-left transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[8px_8px_0_0_var(--color-ink)] focus-visible:shadow-[8px_8px_0_0_var(--color-ink)] active:translate-y-0"
             >
               <div
                 className={`relative w-full overflow-hidden ${
@@ -176,7 +180,7 @@ export default function Lightbox({ photos, title = "Galeri Pelerun" }: LightboxP
                   alt={photo.alt}
                   fill
                   sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 46vw"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 />
                 <span
                   aria-hidden="true"
@@ -218,7 +222,7 @@ export default function Lightbox({ photos, title = "Galeri Pelerun" }: LightboxP
               aria-modal="true"
               aria-labelledby="lightbox-title"
               aria-describedby="lightbox-caption"
-              className="fixed inset-0 z-[100] flex flex-col bg-ink/95 text-paper backdrop-blur-md"
+              className="animate-lightbox-fade fixed inset-0 z-[100] flex flex-col bg-ink/95 text-paper backdrop-blur-md"
             >
               <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6 sm:py-4">
                 <div className="flex min-w-0 items-center gap-3">
@@ -291,7 +295,7 @@ export default function Lightbox({ photos, title = "Galeri Pelerun" }: LightboxP
                       fill
                       sizes="100vw"
                       draggable={false}
-                      className="object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.55)]"
+                      className="animate-lightbox-photo object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.55)]"
                     />
                   </div>
                   <figcaption

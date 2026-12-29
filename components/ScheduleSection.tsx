@@ -1,4 +1,5 @@
 import { getPublishedSchedule } from "@/lib/data/public";
+import RevealGroup from "./RevealGroup";
 
 export default async function ScheduleSection() {
   const schedule = await getPublishedSchedule();
@@ -17,7 +18,7 @@ export default async function ScheduleSection() {
       <svg
         aria-hidden="true"
         viewBox="0 0 100 100"
-        className="pointer-events-none absolute -right-10 top-10 size-40 rotate-12 text-lime/15 sm:size-56 lg:right-8"
+        className="animate-float-slow pointer-events-none absolute -right-10 top-10 size-40 rotate-12 text-lime/15 sm:size-56 lg:right-8"
       >
         <path
           d="M50 0l10.5 36.5L100 40 68 62l11 38-29-22-29 22 11-38L0 40l39.5-3.5z"
@@ -50,21 +51,25 @@ export default async function ScheduleSection() {
         </div>
 
         {hasSchedule ? (
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-7">
+          <RevealGroup
+            as="ul"
+            stagger={90}
+            className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-7"
+          >
             {schedule.map((session, index) => {
               const highlighted = index % 3 === 1;
               return (
                 <li key={session.id} className="h-full">
                   <article
-                    className={`flex h-full flex-col rounded-[28px] p-6 transition-transform duration-200 hover:-translate-y-1 sm:p-7 ${
+                    className={`group flex h-full flex-col rounded-[28px] p-6 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:-rotate-[0.6deg] sm:p-7 ${
                       highlighted
-                        ? "bg-lime text-ink shadow-[8px_8px_0_0_var(--color-paper)]"
-                        : "bg-paper text-ink shadow-[8px_8px_0_0_var(--color-lime)]"
+                        ? "bg-lime text-ink shadow-[8px_8px_0_0_var(--color-paper)] hover:shadow-[12px_12px_0_0_var(--color-paper)]"
+                        : "bg-paper text-ink shadow-[8px_8px_0_0_var(--color-lime)] hover:shadow-[12px_12px_0_0_var(--color-lime)]"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-4">
                       <span
-                        className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] ${
+                        className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] transition-transform duration-300 ease-out group-hover:scale-105 ${
                           highlighted
                             ? "bg-ink text-lime"
                             : "bg-lime text-ink"
@@ -74,7 +79,7 @@ export default async function ScheduleSection() {
                       </span>
                       <span
                         aria-hidden="true"
-                        className="font-display text-5xl font-black italic leading-none text-ink/50"
+                        className="font-display text-5xl font-black italic leading-none text-ink/50 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:rotate-3"
                       >
                         {String(index + 1).padStart(2, "0")}
                       </span>
@@ -146,7 +151,7 @@ export default async function ScheduleSection() {
                 </li>
               );
             })}
-          </ul>
+          </RevealGroup>
         ) : (
           <div className="mt-10 rounded-[28px] border-2 border-dashed border-lime/60 bg-paper/[0.04] px-6 py-14 text-center sm:py-20 lg:mt-12">
             <p className="font-display text-4xl font-black uppercase italic leading-none text-lime sm:text-5xl">

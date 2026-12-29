@@ -115,6 +115,30 @@
     opacity: 0;
     transform: translateY(24px);
   }
+
+  .animate-float-slow {
+    animation: float-slow 7s ease-in-out infinite;
+  }
+
+  .animate-lightbox-fade {
+    animation: lightbox-fade 0.22s ease-out both;
+  }
+
+  .animate-lightbox-photo {
+    animation: lightbox-photo 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Reveal saat scroll (dipasang oleh RevealGroup / Lightbox lewat data-reveal). */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal="hidden"] {
+      opacity: 0;
+    }
+
+    [data-reveal="visible"] {
+      /* fill-mode backwards: setelah selesai, transform hover bawaan kembali aktif. */
+      animation: reveal-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+  }
 }
 
 @layer components {
@@ -264,6 +288,47 @@
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(12deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(17deg);
+  }
+}
+
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightbox-photo {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
   }
 }
 

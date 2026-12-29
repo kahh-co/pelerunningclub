@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getPublishedDocumentationSummaries } from "@/lib/data/public";
 import { formatDocumentationDate } from "@/lib/format";
 import DocTypeBadge from "./DocTypeBadge";
+import RevealGroup from "./RevealGroup";
 
 export default async function DocsSection() {
   const items = await getPublishedDocumentationSummaries();
@@ -42,13 +43,17 @@ export default async function DocsSection() {
         </div>
 
         {items.length > 0 ? (
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-7">
+          <RevealGroup
+            as="ul"
+            stagger={90}
+            className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-7"
+          >
             {items.map((item) => (
               <li key={item.slug} className="h-full">
                 <article className="group h-full">
                   <Link
                     href={`/dokumentasi/${item.slug}`}
-                    className="flex h-full flex-col overflow-hidden rounded-[26px] border-2 border-paper/10 bg-paper/[0.04] transition-all duration-200 hover:-translate-y-1 hover:border-lime hover:bg-paper/[0.07]"
+                    className="flex h-full flex-col overflow-hidden rounded-[26px] border-2 border-paper/10 bg-paper/[0.04] transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:border-lime hover:bg-paper/[0.07] hover:shadow-[10px_10px_0_0_var(--color-lime)]"
                   >
                     <div className="relative aspect-[3/2] overflow-hidden bg-ink">
                       <Image
@@ -56,7 +61,7 @@ export default async function DocsSection() {
                         alt={`Sampul dokumentasi ${item.title}`}
                         fill
                         sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 92vw"
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                       />
                       <div className="absolute left-4 top-4">
                         <DocTypeBadge type={item.type} />
@@ -89,7 +94,7 @@ export default async function DocsSection() {
                 </article>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         ) : (
           <p className="mt-10 rounded-[28px] border-2 border-dashed border-lime/50 px-6 py-12 text-center text-paper/70">
             Dokumentasi kegiatan segera hadir.

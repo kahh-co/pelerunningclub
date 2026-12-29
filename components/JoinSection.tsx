@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import RevealGroup from "./RevealGroup";
 
 const perks = ["Gratis", "Tanpa akun", "Semua pace"];
 
@@ -16,7 +17,7 @@ export default function JoinSection() {
       <svg
         aria-hidden="true"
         viewBox="0 0 100 100"
-        className="pointer-events-none absolute -right-16 -top-10 size-64 rotate-12 text-ink/10 sm:size-80"
+        className="animate-float-slow pointer-events-none absolute -right-16 -top-10 size-64 rotate-12 text-ink/10 sm:size-80"
       >
         <path
           d="M50 0l10.5 36.5L100 40 68 62l11 38-29-22-29 22 11-38L0 40l39.5-3.5z"
@@ -37,7 +38,7 @@ export default function JoinSection() {
             >
               Udah,
               <br />
-              <span className="mt-1 inline-block -rotate-1 rounded-2xl bg-paper px-3 pb-0.5 text-ink shadow-[6px_6px_0_0_var(--color-ink)] sm:px-5">
+              <span className="mt-1 inline-block -rotate-1 rounded-2xl bg-paper px-3 pb-0.5 text-ink shadow-[6px_6px_0_0_var(--color-ink)] transition-transform duration-300 ease-out hover:-rotate-2 hover:scale-[1.02] sm:px-5">
                 gabung aja.
               </span>
             </h2>
@@ -51,7 +52,7 @@ export default function JoinSection() {
               {perks.map((perk) => (
                 <li
                   key={perk}
-                  className="rounded-full border-2 border-ink/30 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink"
+                  className="rounded-full border-2 border-ink/30 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink transition-transform duration-200 ease-out hover:-translate-y-0.5"
                 >
                   {perk}
                 </li>
@@ -60,16 +61,23 @@ export default function JoinSection() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:gap-7">
+        <RevealGroup
+          stagger={140}
+          className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:gap-7"
+        >
           {/* WhatsApp */}
           <a
             href={site.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] border-2 border-ink bg-ink p-6 text-paper shadow-[8px_8px_0_0_var(--color-paper)] transition-transform duration-200 hover:-translate-y-1 sm:p-8"
+            className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] border-2 border-ink bg-ink p-6 text-paper shadow-[8px_8px_0_0_var(--color-paper)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[12px_12px_0_0_var(--color-paper)] sm:p-8"
           >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+            />
             <div className="flex items-start justify-between gap-4">
-              <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-lime text-ink">
+              <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-lime text-ink transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -132,10 +140,14 @@ export default function JoinSection() {
             href={site.stravaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] border-2 border-ink bg-paper p-6 text-ink shadow-[8px_8px_0_0_var(--color-ink)] transition-transform duration-200 hover:-translate-y-1 sm:p-8"
+            className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] border-2 border-ink bg-paper p-6 text-ink shadow-[8px_8px_0_0_var(--color-ink)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[12px_12px_0_0_var(--color-ink)] sm:p-8"
           >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-ink/[0.06] to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+            />
             <div className="flex items-start justify-between gap-4">
-              <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-ink text-lime">
+              <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-ink text-lime transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -191,7 +203,7 @@ export default function JoinSection() {
               <span className="sr-only"> (terbuka di tab baru)</span>
             </div>
           </a>
-        </div>
+        </RevealGroup>
 
         <p className="mt-7 max-w-xl text-sm font-medium leading-relaxed text-ink/80">
           Belum kebayang larinya? Datang aja dulu buat ngopi—biasanya malah
